@@ -1,10 +1,10 @@
 package com.example.rateprinter.client;
 
-import com.example.rateprinter.grpc.ServiceInstanceProvider;
 import com.example.rateprinter.dto.ExchangeRateDto;
 import com.example.rateprinter.grpc.CurrencyRateServiceGrpc;
 import com.example.rateprinter.grpc.RateRequest;
 import com.example.rateprinter.grpc.RateResponse;
+import com.example.rateprinter.grpc.ServiceInstanceProvider;
 import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
 import org.apache.curator.x.discovery.ServiceInstance;
@@ -30,8 +30,7 @@ public class GrpcCurrencyRateClient implements CurrencyRateClient {
             .orElseThrow(() -> new IllegalStateException(
                 "No available instances of " + SERVICE_NAME));
 
-        String target = instance.getAddress() + ":" + instance.getPort();
-        log.info("📡 Connecting to provider instance: {}", target);
+        log.debug("Selected provider instance: {}:{}", instance.getAddress(), instance.getPort());
 
         ManagedChannel channel = ManagedChannelBuilder
             .forAddress(instance.getAddress(), instance.getPort())

@@ -2,6 +2,12 @@ spring:
   application:
     name: rate-printer
 
+app:
+  version: 1.0.0
+
+server:
+  port: 8082
+
 rate-printer:
   from-currency: USD
   to-currency: RUB
@@ -12,3 +18,25 @@ zookeeper:
   service-path: /services
   session-timeout-ms: 30000
   connection-timeout-ms: 15000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: always
+    prometheus:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+logging:
+  level:
+    com.example.rateprinter.interceptor: INFO
+    com.example.rateprinter.logging: INFO
+    com.example.rateprinter.client: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"

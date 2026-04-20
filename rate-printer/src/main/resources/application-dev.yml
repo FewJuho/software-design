@@ -1,0 +1,10 @@
+zookeeper:
+  connect-string: localhost:2181
+  service-path: /services
+  session-timeout-ms: 30000
+  connection-timeout-ms: 15000
+
+logging:
+  level:
+    com.example.rateprinter.interceptor: DEBUG
+    com.example.rateprinter.client: DEBUG

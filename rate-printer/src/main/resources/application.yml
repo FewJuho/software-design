@@ -1,23 +1,20 @@
 spring:
   application:
     name: rate-printer
+  lifecycle:
+    timeout-per-shutdown-phase: 15s
 
 app:
-  version: 1.0.0
+  version: '@project.version@'
 
 server:
   port: 8082
+  shutdown: graceful
 
 rate-printer:
   from-currency: USD
   to-currency: RUB
   poll-interval-ms: 5000
-
-zookeeper:
-  connect-string: localhost:2181
-  service-path: /services
-  session-timeout-ms: 30000
-  connection-timeout-ms: 15000
 
 management:
   endpoints:
@@ -29,14 +26,16 @@ management:
       show-details: always
     prometheus:
       enabled: true
+  info:
+    build:
+      enabled: true
   metrics:
     tags:
       application: ${spring.application.name}
 
 logging:
-  level:
-    com.example.rateprinter.interceptor: INFO
-    com.example.rateprinter.logging: INFO
-    com.example.rateprinter.client: DEBUG
   pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+    console: "%d{ISO8601} [%thread] %-5level %logger{36} - %msg%n"
+  level:
+    root: INFO
+    com.example.rateprinter: INFO

@@ -4,8 +4,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.boot.info.BuildProperties;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
+
+import java.util.Optional;
 
 /**
  * Logs application version on startup
@@ -16,23 +19,26 @@ public class StartupVersionLogger {
     private static final Logger log = LoggerFactory.getLogger(StartupVersionLogger.class);
 
     private final String applicationName;
-    private final String applicationVersion;
     private final int httpPort;
+    private final Optional<BuildProperties> buildProperties;
 
     public StartupVersionLogger(
         @Value("${spring.application.name}") String applicationName,
-        @Value("${app.version:1.0.0}") String applicationVersion,
-        @Value("${server.port:8082}") int httpPort) {
+        @Value("${server.port:8082}") int httpPort,
+        Optional<BuildProperties> buildProperties) {
         this.applicationName = applicationName;
-        this.applicationVersion = applicationVersion;
         this.httpPort = httpPort;
+        this.buildProperties = buildProperties;
     }
 
     @EventListener(ApplicationReadyEvent.class)
     public void logVersion() {
-        log.info("  Application : {}", applicationName);
-        log.info("  Version     : {}", applicationVersion);
-        log.info("  HTTP Port   : {} (Actuator/Metrics)", httpPort);
-        log.info("  Prometheus  : http://localhost:{}/actuator/prometheus", httpPort);
+        String version = buildProperties
+            .map(BuildProperties::getVersion)
+            .orElse("unknown");
+
+        log.info("Application : {}", applicationName);
+        log.info("Version     : {}", version);
+        log.info("HTTP Port   : {} (Actuator)", httpPort);
     }
 }

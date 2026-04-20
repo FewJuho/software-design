@@ -1,0 +1,10 @@
+zookeeper:
+  connect-string: ${ZOOKEEPER_CONNECT_STRING:zookeeper:2181}
+  service-path: /services
+  session-timeout-ms: 60000
+  connection-timeout-ms: 30000
+
+logging:
+  level:
+    root: WARN
+    com.example.rateprinter: INFO

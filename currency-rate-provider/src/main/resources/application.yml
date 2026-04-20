@@ -1,27 +1,25 @@
 spring:
   application:
     name: currency-rate-provider
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
 
 app:
-  version: 1.0.0
+  version: '@project.version@'
 
 grpc:
   server:
     port: 9090
+    shutdown-grace-period: 30
 
 server:
   port: 8081
+  shutdown: graceful
 
 currency:
   base-rates:
     USDRUB: 92.50
     EURRUB: 100.30
-
-zookeeper:
-  connect-string: localhost:2181
-  service-path: /services
-  session-timeout-ms: 30000
-  connection-timeout-ms: 15000
 
 management:
   endpoints:
@@ -33,6 +31,9 @@ management:
       show-details: always
     prometheus:
       enabled: true
+  info:
+    build:
+      enabled: true
   metrics:
     distribution:
       percentiles-histogram:
@@ -43,9 +44,8 @@ management:
       application: ${spring.application.name}
 
 logging:
-  level:
-    com.example.currencyrateprovider.interceptor: INFO
-    com.example.currencyrateprovider.logging: INFO
-    com.example.currencyrateprovider.service: INFO
   pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+    console: "%d{ISO8601} [%thread] %-5level %logger{36} - %msg%n"
+  level:
+    root: INFO
+    com.example.currencyrateprovider: INFO

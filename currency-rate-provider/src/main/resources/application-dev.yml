@@ -1,0 +1,18 @@
+zookeeper:
+  connect-string: localhost:2181
+  service-path: /services
+  session-timeout-ms: 30000
+  connection-timeout-ms: 15000
+
+grpc:
+  server:
+    shutdown-grace-period: 5
+
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 5s
+
+logging:
+  level:
+    com.example.currencyrateprovider.interceptor: DEBUG
+    com.example.currencyrateprovider.service: DEBUG
